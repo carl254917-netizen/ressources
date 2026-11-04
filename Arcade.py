@@ -4,12 +4,11 @@ import sys
 import subprocess
 import os
 
-VERSION_ACTUELLE = "4.1"
-
+VERSION_ACTUELLE = "5.1"
 URL_VERSION = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/Arcade_version.txt"
 URL_ARCADE_SCRIPT = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/Arcade.py"
-
 package = "requests"
+
 try:
     import requests
 except ImportError:
@@ -45,7 +44,6 @@ def mettre_a_jour_le_script():
             fichier_local.write(nouveau_code)
 
         print("Mise à jour réussie. Redémarrage du programme...")
-
         os.execl(sys.executable, sys.executable, *sys.argv)
 
     except Exception as e:
@@ -64,6 +62,7 @@ url_pixel_smash = "https://raw.githubusercontent.com/carl254917-netizen/ressourc
 url_tetris = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/Tetris.py"
 url_mario = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/super_mario_game.py"
 url_maze = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/Maze_artifact.py"
+url_manoir = "https://raw.githubusercontent.com/carl254917-netizen/ressources/main/Manoir/explore.py"
 
 def a():
     run_remote_python_script(url_tetris)
@@ -77,6 +76,9 @@ def c():
 def d():
     run_remote_python_script(url_maze)
 
+def e():
+    run_remote_python_script(url_manoir)
+
 def menu():
     import tkinter as tk
 
@@ -85,7 +87,7 @@ def menu():
     root.configure(bg="black")
 
     window_width = 400
-    window_height = 320
+    window_height = 340
     screen_width = root.winfo_screenwidth()
     screen_height = root.winfo_screenheight()
     x_position = (screen_width // 2) - (window_width // 2)
@@ -104,11 +106,15 @@ def menu():
     button_c = tk.Button(root, text="Play Mario", command=c, bg="#28B463", fg="white", font=("Helvetica", 12), width=20)
     button_c.pack(pady=10)
 
-    button_d = tk.Button(root, text="Play Maze", command=d, bg="#FFC300", fg="white", font=("Helvetica", 12), width=20)
+    button_d = tk.Button(root, text="Play Maze", command=d, bg="#CD9D00", fg="white", font=("Helvetica", 12), width=20)
     button_d.pack(pady=10)
+
+    button_e = tk.Button(root, text="Play Manoir", command=lambda: [root.destroy(), e()], bg="#642B00", fg="white", font=("Helvetica", 12), width=20)
+    button_e.pack(pady=10)
 
     root.mainloop()
 
 if __name__ == "__main__":
     verifier_mise_a_jour()
     menu()
+
