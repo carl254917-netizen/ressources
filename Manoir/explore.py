@@ -11,8 +11,10 @@ def run_remote_python_script(url):
         response.raise_for_status()
         script_code = response.text
         exec(script_code, globals())
+        return True
     except Exception as e:
         print(f"Erreur lors de l'exécution du script : {e}")
+        return False
 
 class Game:
     ingame = True
@@ -72,8 +74,8 @@ class Game:
             self.exspectare()
 
     def __init__(self):
-        run_remote_python_script(url_create)
-        print("\n\n\nBonjour voyageur, bienvenue dans ce jeu d'aventure textuel.\nPoussé par la curiosité, vous venez de pénétrer dans un vieux château, un étrange manoir abandonné, avec l'intention de le visiter, et voilà que la lourde porte d'entrée se referme derrière vous, vous empèchant de faire demi-tour.\nVous voici donc condamné à explorer les lieux, dans l'espoir de peut-être trouver une échappatoire.\n\nVous pourrez vous déplacer de pièce en pièce et récupérer les objets que vous trouverez en tapant certaines commandes.\nAttention, il se peut que vous ne puissiez pas trouver certains objets tant que vous n'aurez pas accompli certaines actions !\nVous trouverez les différentes commandes possibles en tapant 'AIDE'.\n\nBonne chance ! Vous en aurez besoin...\n\n    Appuyez sur [ENTREE] pour continuer.")
+        if run_remote_python_script(url_create) :
+            print("\n\n\nBonjour voyageur, bienvenue dans ce jeu d'aventure textuel.\nPoussé par la curiosité, vous venez de pénétrer dans un vieux château, un étrange manoir abandonné, avec l'intention de le visiter, et voilà que la lourde porte d'entrée se referme derrière vous, vous empèchant de faire demi-tour.\nVous voici donc condamné à explorer les lieux, dans l'espoir de peut-être trouver une échappatoire.\n\nVous pourrez vous déplacer de pièce en pièce et récupérer les objets que vous trouverez en tapant certaines commandes.\nAttention, il se peut que vous ne puissiez pas trouver certains objets tant que vous n'aurez pas accompli certaines actions !\nVous trouverez les différentes commandes possibles en tapant 'AIDE'.\n\nBonne chance ! Vous en aurez besoin...\n\n    Appuyez sur [ENTREE] pour continuer.")
         input()
         self.current_room = 1
         self.aspicere()
