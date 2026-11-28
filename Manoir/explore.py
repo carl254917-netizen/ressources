@@ -21,10 +21,10 @@ class Game:
     filename = "test01.db"
     def exspectare(self):
         commandes = {
-            "franchir":["FRANCHIR", "franchir", "Franchir", "GO", "go", "Go"],
-            "aide":["AIDE", "aide", "Aide", "HELP", "help", "Help"],
+            "franchir":["FRANCHIR [porte]", "FRANCHIR", "franchir", "Franchir", "GO", "go", "Go"],
             "chercher":["CHERCHER", "chercher", "Chercher", "CHERCHE", "cherche", "Cherche", "SEEK", "seek", "Seek"],
-            "observer":["OBSERVER", "observer", "Observer", "OBSERVE", "observe", "Observe"]
+            "observer":["OBSERVER", "observer", "Observer", "OBSERVE", "observe", "Observe"],
+            "aide":["AIDE", "aide", "Aide", "HELP", "help", "Help"]
             }
         self.mutare()
         print("")
