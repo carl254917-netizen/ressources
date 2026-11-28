@@ -195,9 +195,9 @@ def main():
         if state == STATE_PLAYING:
             keys = pygame.key.get_pressed()
             if keys[pygame.K_UP] or keys[pygame.K_z]: game.move(0, -1, 'N')
-            elif keys[pygame.K_DOWN] or keys[pygame.K_s]: game.move(0, 1, 'S')
-            elif keys[pygame.K_LEFT] or keys[pygame.K_q]: game.move(-1, 0, 'W')
-            elif keys[pygame.K_RIGHT] or keys[pygame.K_d]: game.move(1, 0, 'E')
+            if keys[pygame.K_DOWN] or keys[pygame.K_s]: game.move(0, 1, 'S')
+            if keys[pygame.K_LEFT] or keys[pygame.K_q]: game.move(-1, 0, 'W')
+            if keys[pygame.K_RIGHT] or keys[pygame.K_d]: game.move(1, 0, 'E')
             
             game.update_animation()
             
